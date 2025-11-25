@@ -44,35 +44,30 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const textColorClass = getTextColor();
 
   // Placeholder Logo URL - Replace this with your actual logo path
-  const LOGO_URL = "/ccms-logo.png"; 
+  const LOGO_URL = "/ccms-logo-v2.png";
 
   return (
     <div className="flex flex-col min-h-screen font-sans bg-[#fbfbfd]">
       {/* Navigation Bar */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-          isScrolled 
-            ? 'bg-white/80 backdrop-blur-md saturate-180 border-slate-200/50 py-3 shadow-sm' 
-            : 'bg-transparent border-transparent py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${isScrolled
+          ? 'bg-white/80 backdrop-blur-md saturate-180 border-slate-200/50 py-3 shadow-sm'
+          : 'bg-transparent border-transparent py-5'
+          }`}
       >
         <div className="container mx-auto px-6 lg:px-12 flex items-center justify-between">
-          
+
           {/* Logo Section */}
-          <NavLink to="/" className="flex items-center space-x-3 group relative z-50 focus:outline-none">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 overflow-hidden p-1.5 ${
-              isScrolled || !hasDarkHero ? 'bg-slate-900 shadow-lg shadow-slate-900/20' : 'bg-white shadow-lg shadow-white/10'
-            }`}>
+          <NavLink to="/" className="flex items-center group relative z-50 focus:outline-none">
+            <div className={`h-14 w-auto rounded-xl flex items-center justify-center transition-all duration-500 overflow-hidden p-1.5 ${isScrolled || !hasDarkHero ? 'bg-slate-900 shadow-lg shadow-slate-900/20' : 'bg-white shadow-lg shadow-white/10'
+              }`}>
               {/* REPLACE src below with your actual logo file path */}
-              <img 
-                src={LOGO_URL} 
-                alt="CCMS Logo" 
-                className={`w-full h-full object-contain ${isScrolled || !hasDarkHero ? 'invert-0 brightness-200' : ''}`} 
+              <img
+                src={LOGO_URL}
+                alt="CCMS Logo"
+                className={`w-auto h-full object-contain ${isScrolled || !hasDarkHero ? 'invert-0 brightness-200' : ''}`}
               />
             </div>
-            <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${textColorClass}`}>
-              CCMS
-            </span>
           </NavLink>
 
           {/* Desktop Navigation */}
@@ -82,10 +77,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 relative group overflow-hidden ${
-                    isActive
-                      ? isScrolled || !hasDarkHero ? 'text-slate-900 bg-slate-100' : 'text-white bg-white/10'
-                      : textColorClass
+                  `px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 relative group overflow-hidden ${isActive
+                    ? isScrolled || !hasDarkHero ? 'text-slate-900 bg-slate-100' : 'text-white bg-white/10'
+                    : textColorClass
                   } hover:opacity-100`
                 }
               >
@@ -93,9 +87,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   <>
                     <span className="relative z-10">{item.label}</span>
                     {/* Hover Pill Effect */}
-                    <div className={`absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
-                      isScrolled || !hasDarkHero ? 'bg-slate-100' : 'bg-white/10'
-                    }`} />
+                    <div className={`absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${isScrolled || !hasDarkHero ? 'bg-slate-100' : 'bg-white/10'
+                      }`} />
                   </>
                 )}
               </NavLink>
@@ -104,13 +97,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center">
-             <NavLink to="/contact">
-              <Button 
-                variant={isScrolled || !hasDarkHero ? 'primary' : 'white'} 
-                size="sm" 
-                className={`rounded-full px-5 text-xs font-semibold transition-all duration-300 ${
-                  !isScrolled && hasDarkHero ? 'shadow-[0_0_20px_rgba(255,255,255,0.3)]' : ''
-                }`}
+            <NavLink to="/contact">
+              <Button
+                variant={isScrolled || !hasDarkHero ? 'primary' : 'white'}
+                size="sm"
+                className={`rounded-full px-5 text-xs font-semibold transition-all duration-300 ${!isScrolled && hasDarkHero ? 'shadow-[0_0_20px_rgba(255,255,255,0.3)]' : ''
+                  }`}
               >
                 Inquire Now
               </Button>
@@ -132,49 +124,47 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
 
         {/* Mobile Menu Overlay */}
-        <div 
-          className={`fixed inset-0 bg-white/95 backdrop-blur-xl z-40 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
-            mobileMenuOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-4 invisible'
-          }`}
+        <div
+          className={`fixed inset-0 bg-white/95 backdrop-blur-xl z-40 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${mobileMenuOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-4 invisible'
+            }`}
         >
           <div className="flex flex-col h-full pt-32 px-8 pb-10 overflow-y-auto">
-              <div className="space-y-6 flex-grow">
-                {navItems.map((item, index) => (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between text-3xl font-bold tracking-tight py-2 border-b border-slate-100 group transition-all duration-500 transform ${
-                         mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
-                      }`
-                    }
-                    style={{ transitionDelay: `${index * 50}ms` }}
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span className={isActive ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600 transition-colors'}>
-                          {item.label}
-                        </span>
-                        <ChevronRight size={20} className="text-slate-300 group-hover:text-blue-600 transition-colors" />
-                      </>
-                    )}
-                  </NavLink>
-                ))}
-              </div>
-              
-              <div className={`mt-auto pt-8 transition-all duration-700 delay-300 transform ${mobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                <NavLink to="/contact" className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                  <Button size="lg" className="w-full rounded-full text-lg py-6 shadow-xl shadow-blue-200">
-                    Start Your Project
-                  </Button>
+            <div className="space-y-6 flex-grow">
+              {navItems.map((item, index) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between text-3xl font-bold tracking-tight py-2 border-b border-slate-100 group transition-all duration-500 transform ${mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
+                    }`
+                  }
+                  style={{ transitionDelay: `${index * 50}ms` }}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className={isActive ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600 transition-colors'}>
+                        {item.label}
+                      </span>
+                      <ChevronRight size={20} className="text-slate-300 group-hover:text-blue-600 transition-colors" />
+                    </>
+                  )}
                 </NavLink>
-                <div className="flex justify-center space-x-8 mt-10 text-slate-400">
-                   <a href="#" className="hover:text-blue-600 transition-colors"><Linkedin /></a>
-                   <a href="#" className="hover:text-blue-600 transition-colors"><Twitter /></a>
-                   <a href="#" className="hover:text-blue-600 transition-colors"><Facebook /></a>
-                </div>
+              ))}
+            </div>
+
+            <div className={`mt-auto pt-8 transition-all duration-700 delay-300 transform ${mobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              <NavLink to="/contact" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                <Button size="lg" className="w-full rounded-full text-lg py-6 shadow-xl shadow-blue-200">
+                  Start Your Project
+                </Button>
+              </NavLink>
+              <div className="flex justify-center space-x-8 mt-10 text-slate-400">
+                <a href="#" className="hover:text-blue-600 transition-colors"><Linkedin /></a>
+                <a href="#" className="hover:text-blue-600 transition-colors"><Twitter /></a>
+                <a href="#" className="hover:text-blue-600 transition-colors"><Facebook /></a>
               </div>
+            </div>
           </div>
         </div>
       </header>
@@ -191,22 +181,21 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <footer className="bg-[#f5f5f7] text-slate-600 pt-24 pb-12 text-[12px]">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
-            
+
             <div className="col-span-2 lg:col-span-2 pr-12">
-               <NavLink to="/" className="flex items-center space-x-3 mb-6 text-slate-900 group">
-                 <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center p-1.5 shadow-lg group-hover:scale-105 transition-transform">
-                    <img src={LOGO_URL} alt="CCMS Logo" className="w-full h-full object-contain brightness-200" />
-                 </div>
-                 <span className="font-bold text-lg tracking-tight">CCMS Ltd</span>
-               </NavLink>
-               <p className="leading-relaxed mb-6 text-slate-500 max-w-sm text-sm">
-                 Architecting the future of global outsourcing. We integrate human capital, advanced technology, and operational transparency to drive enterprise value.
-               </p>
-               <div className="flex space-x-4">
-                  <SocialIcon Icon={Linkedin} />
-                  <SocialIcon Icon={Twitter} />
-                  <SocialIcon Icon={Facebook} />
-               </div>
+              <NavLink to="/" className="flex items-center mb-6 text-slate-900 group">
+                <div className="h-14 w-auto rounded-xl bg-slate-900 flex items-center justify-center p-1.5 shadow-lg group-hover:scale-105 transition-transform">
+                  <img src={LOGO_URL} alt="CCMS Logo" className="w-auto h-full object-contain brightness-200" />
+                </div>
+              </NavLink>
+              <p className="leading-relaxed mb-6 text-slate-500 max-w-sm text-sm">
+                Architecting the future of global outsourcing. We integrate human capital, advanced technology, and operational transparency to drive enterprise value.
+              </p>
+              <div className="flex space-x-4">
+                <SocialIcon Icon={Linkedin} />
+                <SocialIcon Icon={Twitter} />
+                <SocialIcon Icon={Facebook} />
+              </div>
             </div>
 
             <div>
@@ -237,19 +226,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <FooterLink to="/cookies">Cookie Policy</FooterLink>
                 <li className="mt-4">
                   <NavLink to="/contact" className="flex items-center text-blue-600 hover:underline">
-                    Client Support <ArrowRight size={12} className="ml-1"/>
+                    Client Support <ArrowRight size={12} className="ml-1" />
                   </NavLink>
                 </li>
               </ul>
             </div>
           </div>
-          
+
           <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-400">
             <p>Copyright © {new Date().getFullYear()} CCMS Ltd. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-               <a href="mailto:info@ccmsltd.com" className="hover:text-slate-600 transition-colors">info@ccmsltd.com</a>
-               <span>•</span>
-               <span>+94 77 123 4567</span>
+              <a href="mailto:info@ccmsltd.com" className="hover:text-slate-600 transition-colors">info@ccmsltd.com</a>
+              <span>•</span>
+              <span>+94 77 123 4567</span>
             </div>
           </div>
         </div>
